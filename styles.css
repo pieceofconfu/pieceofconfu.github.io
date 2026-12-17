@@ -43,7 +43,6 @@ body {
   line-height: 1.6;
   color: var(--ink-primary);
   background-color: var(--bg-page);
-  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -727,7 +726,15 @@ a {
 
 .tile-portrait img {
   aspect-ratio: 4 / 3;
-  object-position: center 22%;
+  object-position: center 45%;
+}
+
+.tile-team img {
+  object-position: center 54%;
+}
+
+.tile-podium img {
+  object-position: center 46%;
 }
 
 .tile-meta {
@@ -1033,16 +1040,17 @@ a {
   .hero-grid,
   .cap-layout,
   .contact-box {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .hero-portrait {
     justify-self: start;
     max-width: 340px;
+    width: 100%;
   }
 
   .signal-chain {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 8px;
   }
 
@@ -1100,11 +1108,11 @@ a {
   .cap-grid,
   .project-row,
   .pub-card {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .gallery-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .tile-tall,
