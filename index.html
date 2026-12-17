@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Erim Onay — Defense Systems &amp; Robotics Portfolio</title>
+  <meta name="description" content="Erim Onay — Computer Engineering senior at Kütahya Dumlupınar University and Computer Unit Lead at DART (TEKNOFEST 2025 Air Defense Systems). Real-time YOLOv8 target tracking, ROS 1/Gazebo simulation, CAN Bus, and embedded robotics.">
+  <meta name="theme-color" content="#0D1B2A">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://pieceofconfu.github.io/">
+  <meta property="og:title" content="Erim Onay — Defense Systems &amp; Robotics Portfolio">
+  <meta property="og:description" content="Computer Engineering senior and DART Computer Unit Lead (TEKNOFEST 2025 Air Defense Systems). YOLOv8 tracking, ROS 1, Gazebo, CAN Bus, and embedded control.">
+  <meta property="og:image" content="https://pieceofconfu.github.io/assets/img/og-card.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Erim Onay — Defense Systems &amp; Robotics Portfolio">
+  <meta name="twitter:description" content="Defense robotics, computer vision tracking, ROS 1/Gazebo simulation, and CAN Bus embedded systems.">
+  <meta name="twitter:image" content="https://pieceofconfu.github.io/assets/img/og-card.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">EO</span>
+        <span class="brand-name">Erim Onay</span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        data-nav-toggle
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Toggle navigation menu"
+      >
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation" data-nav-menu>
+        <a href="#systems">Systems</a>
+        <a href="#projects">Projects</a>
+        <a href="#field-lab">Field &amp; Lab</a>
+        <a href="#publications">Research</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#contact" class="nav-cta">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section id="top" class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="hero-kicker">Defense Systems &amp; Autonomous Robotics</p>
+          <h1>Erim Onay</h1>
+          <p class="hero-lead">
+            Computer Engineering senior at Kütahya Dumlupınar University and Computer Unit Lead at
+            <strong>DART (Dumlupınar Ar-Ge Takımı)</strong>, building real-time computer vision,
+            ROS, and CAN Bus hardware-in-the-loop tracking systems for air-defense robotics.
+          </p>
+
+          <dl class="hero-facts">
+            <div>
+              <dt>Target Domain</dt>
+              <dd>Defense Industry &amp; Robotics Engineering</dd>
+            </div>
+            <div>
+              <dt>Competition</dt>
+              <dd>TEKNOFEST 2025 Air Defense Systems</dd>
+            </div>
+            <div>
+              <dt>Core Stack</dt>
+              <dd><code>YOLOv8</code>, <code>ROS 1</code>, <code>Gazebo</code>, <code>CAN Bus</code>, <code>Arduino C++</code></dd>
+            </div>
+          </dl>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="mailto:erimonay.99@gmail.com">Email Erim</a>
+            <a class="btn btn-secondary" href="https://github.com/pieceofconfu" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
+            <a class="btn btn-secondary" href="https://www.linkedin.com/in/erim-onay-74007b28a/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+
+        <figure class="hero-portrait">
+          <img
+            src="assets/img/hero-teknofest.jpg"
+            alt="Erim Onay standing in front of the TEKNOFEST 2025 Air Defense Systems Competition banner wearing his competitor badge and DART team shirt"
+            width="768"
+            height="1024"
+            fetchpriority="high"
+            decoding="async"
+          >
+        </figure>
+      </div>
+    </section>
+
+    <section id="systems" class="section section-surface">
+      <div class="container">
+        <div class="section-header">
+          <h2>DART Autonomous Air Defense Tracking System</h2>
+          <p class="section-intro">
+            End-to-end perception, estimation, and embedded actuation pipeline developed for the
+            TEKNOFEST Air Defense Systems competition. Select any stage in the signal chain below
+            to inspect the real protocols, ROS topics, and hardware interfaces from <code>dart26</code>.
+          </p>
+        </div>
+
+        <div class="explorer-card" aria-label="Interactive DART system architecture explorer">
+          <div class="signal-chain" role="group" aria-label="DART hardware-in-the-loop signal chain">
+            <button type="button" class="chain-node is-active" data-arch-node="vision" aria-pressed="true">
+              <span class="node-layer">Perception</span>
+              <span class="node-name">Camera &amp; YOLOv8</span>
+              <span class="node-tag">30 FPS / OpenCV</span>
+            </button>
+            <span class="chain-connector" aria-hidden="true"></span>
+
+            <button type="button" class="chain-node" data-arch-node="control" aria-pressed="false">
+              <span class="node-layer">Guidance</span>
+              <span class="node-name">Control Law</span>
+              <span class="node-tag">Direct / PD / Kalman</span>
+            </button>
+            <span class="chain-connector" aria-hidden="true"></span>
+
+            <button type="button" class="chain-node" data-arch-node="ros" aria-pressed="false">
+              <span class="node-layer">Middleware</span>
+              <span class="node-name">ROS 1 Bridge</span>
+              <span class="node-tag">rosserial 57600</span>
+            </button>
+            <span class="chain-connector" aria-hidden="true"></span>
+
+            <button type="button" class="chain-node" data-arch-node="can" aria-pressed="false">
+              <span class="node-layer">Field Bus</span>
+              <span class="node-name">CAN Bus 125k</span>
+              <span class="node-tag">0x123 / 0x122 / 0x124</span>
+            </button>
+            <span class="chain-connector" aria-hidden="true"></span>
+
+            <button type="button" class="chain-node" data-arch-node="turret" aria-pressed="false">
+              <span class="node-layer">Actuation</span>
+              <span class="node-name">2-Axis Turret</span>
+              <span class="node-tag">Pan/Tilt Steppers</span>
+            </button>
+          </div>
+
+          <div class="arch-detail" data-arch-detail aria-live="polite">
+            <div class="arch-detail-head">
+              <div>
+                <p class="detail-layer">Perception Layer</p>
+                <h3>Real-Time Target Detection &amp; Hybrid Operator UI</h3>
+              </div>
+              <span class="signal-pill">Active Stage</span>
+            </div>
+            <p class="detail-summary">
+              Acquires live camera frames via OpenCV, detects targets with a trained Ultralytics YOLOv8
+              model, and converts target pixel offset from the optical center into angular error and stepper counts.
+            </p>
+            <dl class="spec-grid">
+              <div>
+                <dt>Detector</dt>
+                <dd><code>Ultralytics YOLOv8 (best.pt) + OpenCV</code></dd>
+              </div>
+              <div>
+                <dt>Step Ratio</dt>
+                <dd><code>1600 steps / 360° (~4.4444 steps/deg)</code></dd>
+              </div>
+              <div>
+                <dt>Hybrid GUI</dt>
+                <dd><code>Kivy (interface_within) — 30 FPS autonomous / manual toggle</code></dd>
+              </div>
+              <div>
+                <dt>Manual Input</dt>
+                <dd><code>Serial joystick on /dev/ttyACM0 at 9600 baud</code></dd>
+              </div>
+            </dl>
+            <p class="detail-rationale">
+              <strong>Engineering rationale:</strong> Horizontal mirroring aligns camera coordinates
+              with turret frame motion, while keeping an instant fallback from autonomous tracking to
+              physical joystick override for competition safety.
+            </p>
+          </div>
+        </div>
+
+        <div class="controller-compare">
+          <div class="compare-header">
+            <div>
+              <h3>Control-Loop Iteration Comparison</h3>
+              <p>Three progressive Python tracking nodes built and tested on the physical DART turret.</p>
+            </div>
+            <div class="controller-tabs" role="tablist" aria-label="Control law implementations">
+              <button
+                type="button"
+                role="tab"
+                id="tab-direct"
+                class="ctrl-tab"
+                data-controller-tab="direct"
+                aria-selected="false"
+                aria-controls="controller-panel"
+              >
+                Direct (<code>abovsade.py</code>)
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="tab-pd"
+                class="ctrl-tab"
+                data-controller-tab="pd"
+                aria-selected="false"
+                aria-controls="controller-panel"
+              >
+                PD Control (<code>abovpid.py</code>)
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="tab-kalman"
+                class="ctrl-tab is-active"
+                data-controller-tab="kalman"
+                aria-selected="true"
+                aria-controls="controller-panel"
+              >
+                Kalman Filter (<code>abov.py</code>)
+              </button>
+            </div>
+          </div>
+
+          <div
+            id="controller-panel"
+            class="controller-panel"
+            role="tabpanel"
+            aria-labelledby="tab-kalman"
+            data-controller-panel
+          >
+            <div class="ctrl-summary">
+              <p>
+                Applies an OpenCV Kalman filter with tuned process/measurement noise covariances, an
+                aggressiveness multiplier (<code>K_A = 1.65</code>), and a <code>0.20°</code> pitch
+                deadband to track moving targets smoothly under noisy bounding-box jitter.
+              </p>
+            </div>
+            <dl class="ctrl-specs">
+              <div>
+                <dt>Source File</dt>
+                <dd><code>abov.py</code></dd>
+              </div>
+              <div>
+                <dt>ROS Node</dt>
+                <dd><code>yolov8_adim_yayinci</code></dd>
+              </div>
+              <div>
+                <dt>Parameters</dt>
+                <dd><code>Q = 0.001, R = 0.04, K_A = 1.65</code></dd>
+              </div>
+              <div>
+                <dt>Camera FOV</dt>
+                <dd><code>25.0° H × 8.0° V</code></dd>
+              </div>
+              <div>
+                <dt>Deadband</dt>
+                <dd><code>0.20° on Y axis</code></dd>
+              </div>
+              <div>
+                <dt>Telemetry Topics</dt>
+                <dd><code>kalman_x_topic, kalman_y_topic (std_msgs/Float32)</code></dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Engineering Projects</h2>
+          <p class="section-intro">
+            Open-source repositories on GitHub spanning air-defense hardware control, ROS/Gazebo
+            simulation, and software engineering fundamentals.
+          </p>
+        </div>
+
+        <div class="projects-list">
+          <article class="project-row project-featured">
+            <div class="project-main">
+              <p class="project-category">Defense Robotics — Hardware-in-the-Loop</p>
+              <h3><code>dart26</code></h3>
+              <p>
+                Two-axis autonomous and manual target-tracking air-defense platform combining YOLOv8
+                real-time vision, Kalman/PD control laws, ROS 1 <code>rosserial</code>, a
+                <code>125 kbps</code> MCP2515 CAN Bus protocol, Kivy hybrid operator UI, and
+                independent Arduino stepper controllers.
+              </p>
+              <ul class="tag-list" aria-label="Technologies used">
+                <li>Python</li>
+                <li>YOLOv8</li>
+                <li>ROS 1</li>
+                <li>CAN Bus (MCP2515)</li>
+                <li>Arduino C++</li>
+                <li>Kivy</li>
+              </ul>
+            </div>
+            <div class="project-action">
+              <a class="btn btn-secondary" href="https://github.com/pieceofconfu/dart26" target="_blank" rel="noopener noreferrer">View Repository</a>
+            </div>
+          </article>
+
+          <article class="project-row project-featured">
+            <div class="project-main">
+              <p class="project-category">Robotics Simulation — ROS Noetic &amp; Gazebo</p>
+              <h3><code>new_simu_rosnoetic</code></h3>
+              <p>
+                DART 2024–2025 full Gazebo simulation environment featuring a URDF pan/tilt camera
+                turret with <code>gazebo_ros_control</code> position controllers, 22 dynamically
+                moving red/blue balloon targets, live OpenCV crosshair overlay, multi-input teleop
+                (joystick, mouse, keyboard), and projectile spawning.
+              </p>
+              <ul class="tag-list" aria-label="Technologies used">
+                <li>ROS Noetic</li>
+                <li>Gazebo</li>
+                <li>URDF</li>
+                <li>Python</li>
+                <li>OpenCV</li>
+                <li>ros_control</li>
+              </ul>
+            </div>
+            <div class="project-action">
+              <a class="btn btn-secondary" href="https://github.com/pieceofconfu/new_simu_rosnoetic" target="_blank" rel="noopener noreferrer">View Repository</a>
+            </div>
+          </article>
+
+          <article class="project-row">
+            <div class="project-main">
+              <p class="project-category">Web Frontend — Interactive Application</p>
+              <h3><code>Guess-Footballer</code></h3>
+              <p>
+                Browser-based Turkish football trivia game (Ortak Yıldız) challenging players to
+                identify footballers shared between two randomly paired Süper Lig clubs within 60
+                seconds, featuring live autocomplete, sound effects, and responsive layout.
+              </p>
+              <ul class="tag-list" aria-label="Technologies used">
+                <li>HTML5</li>
+                <li>CSS3</li>
+                <li>JSON</li>
+                <li>Responsive UI</li>
+              </ul>
+            </div>
+            <div class="project-action">
+              <a class="btn btn-secondary" href="https://github.com/pieceofconfu/Guess-Footballer" target="_blank" rel="noopener noreferrer">View Repository</a>
+            </div>
+          </article>
+
+          <article class="project-row">
+            <div class="project-main">
+              <p class="project-category">Python Fundamentals — Simulation Exercise</p>
+              <h3><code>koc_med_universty_windy_archery_challenge</code></h3>
+              <p>
+                Terminal-based Python archery scoring simulation modeling bounded coordinate
+                validation, randomized two-axis wind deviation, Manhattan-distance scoring rings,
+                and automated opponent turns.
+              </p>
+              <ul class="tag-list" aria-label="Technologies used">
+                <li>Python 3</li>
+                <li>Algorithmic Scoring</li>
+                <li>CLI</li>
+              </ul>
+            </div>
+            <div class="project-action">
+              <a class="btn btn-secondary" href="https://github.com/pieceofconfu/koc_med_universty_windy_archery_challenge" target="_blank" rel="noopener noreferrer">View Repository</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="field-lab" class="section section-dark">
+      <div class="container">
+        <div class="section-header">
+          <h2>Field Execution, Bench Integration &amp; Leadership</h2>
+          <p class="section-intro">
+            From mechanical assembly and embedded bench calibration in the DART lab to live
+            competition runs at TEKNOFEST 2025 Air Defense Systems and public technical outreach.
+            Select any photograph to inspect full size.
+          </p>
+        </div>
+
+        <div class="gallery-grid">
+          <button type="button" class="gallery-tile tile-tall" data-gallery-item="0">
+            <img
+              src="assets/img/field-console-ui.jpg"
+              alt="Erim Onay and DART teammates operating the custom joystick console and live target-tracking laptop UI inside the TEKNOFEST 2025 Air Defense Systems arena"
+              width="768"
+              height="1024"
+              loading="lazy"
+              decoding="async"
+            >
+            <span class="tile-meta">
+              <span class="tile-title">Live Competition Console Operation</span>
+              <span class="tile-sub">TEKNOFEST 2025 Air Defense Systems</span>
+            </span>
+          </button>
+
+          <button type="button" class="gallery-tile tile-wide" data-gallery-item="1">
+            <img
+              src="assets/img/lab-turret-frame.jpg"
+              alt="DART engineering bench showing the 3D-printed dual-axis blue turret gimbal mounted on an aluminum extrusion frame during wiring integration"
+              width="1024"
+              height="682"
+              loading="lazy"
+              decoding="async"
+            >
+            <span class="tile-meta">
+              <span class="tile-title">Dual-Axis Gimbal Assembly</span>
+              <span class="tile-sub">DART Lab — Pan/Tilt Mechanism &amp; Harness</span>
+            </span>
+          </button>
+
+          <button type="button" class="gallery-tile tile-wide" data-gallery-item="2">
+            <img
+              src="assets/img/lab-bench-wiring.jpg"
+              alt="Erim Onay and teammates inspecting and calibrating the dual-axis turret electronics at the DART workshop bench"
+              width="1024"
+              height="682"
+              loading="lazy"
+              decoding="async"
+            >
+            <span class="tile-meta">
+              <span class="tile-title">Bench Calibration &amp; Hardware Debug</span>
+              <span class="tile-sub">DART Lab — Embedded Controller Testing</span>
+            </span>
+          </button>
+
+          <button type="button" class="gallery-tile tile-portrait" data-gallery-item="3">
+            <img
+              src="assets/img/field-dart-team.jpg"
+              alt="DART (Dumlupınar Ar-Ge Takımı) team operating their air-defense control station alongside TEKNOFEST competition referees"
+              width="768"
+              height="1024"
+              loading="lazy"
+              decoding="async"
+            >
+            <span class="tile-meta">
+              <span class="tile-title">Field Run Under Referee Review</span>
+              <span class="tile-sub">TEKNOFEST 2025 Competition Floor</span>
+            </span>
+          </button>
+
+          <button type="button" class="gallery-tile tile-portrait" data-gallery-item="4">
+            <img
+              src="assets/img/outreach-podium.jpg"
+              alt="Erim Onay delivering a technical presentation at the Kütahya Provincial Directorate of National Education podium in front of a TEKNOFEST banner"
+              width="768"
+              height="1024"
+              loading="lazy"
+              decoding="async"
+            >
+            <span class="tile-meta">
+              <span class="tile-title">Technical Presentation &amp; Outreach</span>
+              <span class="tile-sub">Kütahya Provincial Directorate of National Education</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="publications" class="section section-surface">
+      <div class="container">
+        <div class="section-header">
+          <h2>Publications &amp; Conference Proceedings</h2>
+          <p class="section-intro">
+            Co-authored engineering research papers published in the International Euro-Mediterranean
+            Congress on Higher Education, Scientific Research and Innovation (IKSAD Institute proceedings).
+          </p>
+        </div>
+
+        <div class="pub-list">
+          <article class="pub-card">
+            <div class="pub-body">
+              <p class="pub-venue">IKSAD Institute Proceedings — Kütahya Dumlupınar University</p>
+              <h3>Real-Time Object Detection and Tracking Using YOLOv8 Architecture</h3>
+              <p class="pub-authors">
+                <strong>Erim Onay</strong>, Süleyman Başağaç, Merve Seda Tang, İnci Umakoğlu, Hamdi Melih Saraoğlu
+              </p>
+              <p class="pub-summary">
+                Investigates low-latency real-time object detection and continuous target tracking
+                pipelines built on YOLOv8 for autonomous robotics and defense vision applications.
+              </p>
+            </div>
+            <div class="pub-action">
+              <a
+                class="btn btn-secondary"
+                href="https://www.researchgate.net/search/publication?q=Real-Time+Object+Detection+and+Tracking+Using+YOLOv8+Architecture+Erim+Onay"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Lookup on ResearchGate
+              </a>
+            </div>
+          </article>
+
+          <article class="pub-card">
+            <div class="pub-body">
+              <p class="pub-venue">IKSAD Institute Proceedings — Kütahya Dumlupınar University</p>
+              <h3>Low Altitude Laser Destruction Air Defence System Design</h3>
+              <p class="pub-authors">
+                <strong>Erim Onay</strong>, Süleyman Başağaç, Merve Seda Tang, İnci Umakoğlu, Hamdi Melih Saraoğlu
+              </p>
+              <p class="pub-summary">
+                Presents the system architecture, target tracking methodology, and engineering design
+                of a very short-range low-altitude directed-energy laser air-defense platform against
+                asymmetric aerial threats.
+              </p>
+            </div>
+            <div class="pub-action">
+              <a
+                class="btn btn-secondary"
+                href="https://www.researchgate.net/search/publication?q=Low+Altitude+Laser+Destruction+Air+Defence+System+Design+Erim+Onay"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Lookup on ResearchGate
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="capabilities" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Technical Capabilities &amp; Education</h2>
+        </div>
+
+        <div class="cap-layout">
+          <div class="cap-grid">
+            <div class="cap-group">
+              <h3>Robotics &amp; Simulation</h3>
+              <ul>
+                <li>ROS 1 (Noetic)</li>
+                <li>Gazebo Simulation</li>
+                <li>URDF Robot Modeling</li>
+                <li><code>gazebo_ros_control</code></li>
+                <li><code>rosserial</code></li>
+              </ul>
+            </div>
+
+            <div class="cap-group">
+              <h3>Computer Vision &amp; Control</h3>
+              <ul>
+                <li>YOLOv8 (Ultralytics)</li>
+                <li>OpenCV</li>
+                <li>Kalman Filtering</li>
+                <li>PD Feedback Control</li>
+                <li>Real-Time Target Tracking</li>
+              </ul>
+            </div>
+
+            <div class="cap-group">
+              <h3>Embedded &amp; Field Protocols</h3>
+              <ul>
+                <li>Arduino (C++)</li>
+                <li>CAN Bus (MCP2515, <code>125 kbps</code>)</li>
+                <li>SPI Bus Interfacing</li>
+                <li>Stepper Motor Control</li>
+                <li>Serial / UART</li>
+              </ul>
+            </div>
+
+            <div class="cap-group">
+              <h3>Languages &amp; Engineering Tools</h3>
+              <ul>
+                <li>Python</li>
+                <li>C / C++</li>
+                <li>HTML / CSS / JavaScript</li>
+                <li>Kivy Hybrid UI</li>
+                <li>Git &amp; Linux (Ubuntu)</li>
+              </ul>
+            </div>
+          </div>
+
+          <aside class="edu-panel" aria-label="Education and Leadership">
+            <h3>Education &amp; Team Leadership</h3>
+            <div class="edu-item">
+              <p class="edu-title">B.Sc. in Computer Engineering</p>
+              <p class="edu-org">Kütahya Dumlupınar University</p>
+              <p class="edu-meta">4th Year (Senior)</p>
+            </div>
+            <div class="edu-item">
+              <p class="edu-title">Computer Unit Lead</p>
+              <p class="edu-org">DART — Dumlupınar Ar-Ge Takımı</p>
+              <p class="edu-meta">TEKNOFEST 2025 Air Defense Systems Competition</p>
+              <p class="edu-desc">
+                Led the computer vision, ROS middleware, simulation, and embedded CAN Bus software
+                architecture powering the team's autonomous air-defense turret.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section section-surface">
+      <div class="container contact-box">
+        <div class="contact-copy">
+          <h2>Open to Defense Industry &amp; Robotics Opportunities</h2>
+          <p>
+            Seeking engineering roles and R&amp;D collaborations in defense systems, autonomous
+            robotics, computer vision tracking, and embedded control. Reach out directly by email
+            or connect via LinkedIn and GitHub.
+          </p>
+        </div>
+
+        <div class="contact-actions">
+          <div class="email-row">
+            <a class="btn btn-primary" href="mailto:erimonay.99@gmail.com">erimonay.99@gmail.com</a>
+            <button type="button" class="btn btn-secondary" data-copy-email="erimonay.99@gmail.com">Copy Email</button>
+          </div>
+          <p class="copy-status" data-copy-status role="status" aria-live="polite"></p>
+
+          <div class="social-row">
+            <a class="text-link" href="https://www.linkedin.com/in/erim-onay-74007b28a/" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a>
+            <a class="text-link" href="https://github.com/pieceofconfu" target="_blank" rel="noopener noreferrer">GitHub (pieceofconfu)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Erim Onay — Defense Systems &amp; Robotics Portfolio</p>
+      <p class="footer-meta">Kütahya Dumlupınar University · DART</p>
+    </div>
+  </footer>
+
+  <div
+    class="lightbox"
+    data-lightbox
+    role="dialog"
+    aria-modal="true"
+    aria-label="Enlarged engineering photograph"
+    hidden
+  >
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-dialog">
+      <div class="lightbox-toolbar">
+        <p class="lightbox-title" data-lightbox-title></p>
+        <div class="lightbox-controls">
+          <button type="button" class="lightbox-btn" data-lightbox-prev aria-label="Previous photograph">Prev</button>
+          <button type="button" class="lightbox-btn" data-lightbox-next aria-label="Next photograph">Next</button>
+          <button type="button" class="lightbox-btn lightbox-close" data-lightbox-close aria-label="Close photograph viewer">Close</button>
+        </div>
+      </div>
+      <div class="lightbox-stage">
+        <img src="assets/img/field-console-ui.jpg" alt="Selected engineering photograph" data-lightbox-img>
+      </div>
+      <p class="lightbox-context" data-lightbox-context></p>
+    </div>
+  </div>
+
+  <script src="src/data.js"></script>
+  <script src="src/logic.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>
