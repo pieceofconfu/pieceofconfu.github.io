@@ -11,6 +11,7 @@
   --accent-primary: #1B3A5C;
   --accent-primary-hover: #132A44;
   --accent-signal: #C85A17;
+  --accent-signal-ink: #A3470F;
   --accent-signal-soft: #FDF3EC;
   --border-hairline: #D6DCE2;
   --border-dark: #243B55;
@@ -32,6 +33,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 76px;
   background-color: var(--bg-page);
   color: var(--ink-primary);
 }
@@ -420,7 +422,7 @@ a {
 }
 
 .chain-node.is-active .node-tag {
-  color: var(--accent-signal);
+  color: var(--accent-signal-ink);
   font-weight: 600;
 }
 
@@ -459,7 +461,7 @@ a {
 .detail-layer {
   font-size: 0.84rem;
   font-weight: 600;
-  color: var(--accent-signal);
+  color: var(--accent-signal-ink);
   margin-bottom: 4px;
 }
 
@@ -472,7 +474,7 @@ a {
   font-family: var(--font-mono);
   font-size: 0.76rem;
   font-weight: 600;
-  color: var(--accent-signal);
+  color: var(--accent-signal-ink);
   background: var(--accent-signal-soft);
   border: 1px solid rgba(200, 90, 23, 0.35);
   border-radius: var(--radius-sm);

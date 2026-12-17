@@ -89,7 +89,7 @@
       return;
     }
 
-    function selectMode(modeId) {
+    function selectMode(modeId, moveFocus) {
       const spec = LOGIC.getControllerSpec(DATA.controllers, modeId);
       if (!spec) {
         return;
@@ -98,16 +98,38 @@
         const active = tab.getAttribute("data-controller-tab") === modeId;
         tab.classList.toggle("is-active", active);
         tab.setAttribute("aria-selected", String(active));
+        tab.setAttribute("tabindex", active ? "0" : "-1");
         if (active && tab.id) {
           panel.setAttribute("aria-labelledby", tab.id);
+        }
+        if (active && moveFocus) {
+          tab.focus();
         }
       });
       renderControllerPanel(panel, spec);
     }
 
-    tabs.forEach((tab) => {
+    tabs.forEach((tab, idx) => {
       tab.addEventListener("click", () => {
-        selectMode(tab.getAttribute("data-controller-tab"));
+        selectMode(tab.getAttribute("data-controller-tab"), false);
+      });
+
+      tab.addEventListener("keydown", (event) => {
+        let nextIdx = -1;
+        if (event.key === "ArrowRight") {
+          nextIdx = (idx + 1) % tabs.length;
+        } else if (event.key === "ArrowLeft") {
+          nextIdx = (idx - 1 + tabs.length) % tabs.length;
+        } else if (event.key === "Home") {
+          nextIdx = 0;
+        } else if (event.key === "End") {
+          nextIdx = tabs.length - 1;
+        }
+        if (nextIdx < 0) {
+          return;
+        }
+        event.preventDefault();
+        selectMode(tabs[nextIdx].getAttribute("data-controller-tab"), true);
       });
     });
   }
@@ -168,10 +190,19 @@
     const contextEl = lightbox.querySelector("[data-lightbox-context]");
     const prevBtn = lightbox.querySelector("[data-lightbox-prev]");
     const nextBtn = lightbox.querySelector("[data-lightbox-next]");
+    const closeBtn = lightbox.querySelector(".lightbox-close");
     const closeEls = Array.from(lightbox.querySelectorAll("[data-lightbox-close]"));
+    const focusableControls = [prevBtn, nextBtn, closeBtn].filter(Boolean);
+    const backgroundLandmarks = Array.from(document.querySelectorAll("header, main, footer"));
 
     let activeIndex = 0;
     let lastFocused = null;
+
+    function setBackgroundInert(isInert) {
+      backgroundLandmarks.forEach((el) => {
+        el.inert = isInert;
+      });
+    }
 
     function showSlide(index) {
       const total = DATA.gallery.length;
@@ -197,7 +228,7 @@
       lastFocused = triggerEl || document.activeElement;
       showSlide(index);
       lightbox.hidden = false;
-      const closeBtn = lightbox.querySelector(".lightbox-close");
+      setBackgroundInert(true);
       if (closeBtn) {
         closeBtn.focus();
       }
@@ -208,9 +239,24 @@
         return;
       }
       lightbox.hidden = true;
+      setBackgroundInert(false);
       if (lastFocused && typeof lastFocused.focus === "function") {
         lastFocused.focus();
       }
+    }
+
+    function trapTabKey(event) {
+      if (!focusableControls.length) {
+        return;
+      }
+      const currentIdx = focusableControls.indexOf(document.activeElement);
+      const step = event.shiftKey ? -1 : 1;
+      const nextIdx =
+        currentIdx < 0
+          ? 0
+          : (currentIdx + step + focusableControls.length) % focusableControls.length;
+      event.preventDefault();
+      focusableControls[nextIdx].focus();
     }
 
     triggers.forEach((btn) => {
@@ -238,6 +284,10 @@
       }
       if (event.key === "Escape") {
         closeLightbox();
+        return;
+      }
+      if (event.key === "Tab") {
+        trapTabKey(event);
         return;
       }
       if (event.key === "ArrowLeft") {
