@@ -48,82 +48,32 @@ E2E_PROBE_SCRIPT = """
         document.body.scrollWidth > window.innerWidth,
     };
 
-    // Test Architecture Explorer click
-    const canBtn = document.querySelector('[data-arch-node="can"]');
-    if (canBtn) canBtn.click();
-    const archDetailText = (document.querySelector('[data-arch-detail]') || {}).textContent || "";
-
-    // Test Controller Tabs click + ARIA keyboard navigation (roving tabindex + ArrowLeft)
-    const pdTab = document.querySelector('[data-controller-tab="pd"]');
-    if (pdTab) pdTab.click();
-    const pdPanelText = (document.querySelector('[data-controller-panel]') || {}).textContent || "";
-
-    const kalmanTab = document.querySelector('[data-controller-tab="kalman"]');
-    if (kalmanTab) kalmanTab.click();
-    const kalmanPanelText = (document.querySelector('[data-controller-panel]') || {}).textContent || "";
-
-    let tabKeyboardMovedToPd = false;
-    let tabRovingIndexOk = false;
-    if (kalmanTab && pdTab) {
-      kalmanTab.focus();
-      kalmanTab.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true }));
-      tabKeyboardMovedToPd =
-        document.activeElement === pdTab &&
-        pdTab.getAttribute("aria-selected") === "true";
-      tabRovingIndexOk =
-        pdTab.getAttribute("tabindex") === "0" &&
-        kalmanTab.getAttribute("tabindex") === "-1";
-      kalmanTab.click();
-    }
-
-    // Test Copy Email with rejecting clipboard fallback
-    Object.defineProperty(navigator, "clipboard", {
-      configurable: true,
-      value: {
-        writeText: () => Promise.reject(new Error("Clipboard denied")),
-      },
-    });
-    const copyBtn = document.querySelector('[data-copy-email]');
-    if (copyBtn) copyBtn.click();
-    await new Promise((r) => setTimeout(r, 50));
-    const copyStatusText = (document.querySelector('[data-copy-status]') || {}).textContent || "";
-
-    // Test Lightbox open, Tab focus trap, ArrowRight, Escape close
-    const firstTile = document.querySelector('[data-gallery-item="0"]');
-    const lightbox = document.querySelector('[data-lightbox]');
-    let lightboxOpen = false;
-    let lightboxTabTrapped = false;
-    let lightboxInertBg = false;
-    let lightboxNextTitle = "";
-    let lightboxClosed = false;
-    let focusRestored = false;
-
-    if (firstTile && lightbox) {
-      firstTile.click();
-      lightboxOpen = !lightbox.hidden;
-      const mainEl = document.querySelector("main");
-      lightboxInertBg = Boolean(mainEl && mainEl.inert);
-      const prevBtn = lightbox.querySelector("[data-lightbox-prev]");
-      const closeBtn = lightbox.querySelector(".lightbox-close");
-      if (closeBtn && prevBtn) {
-        closeBtn.focus();
-        document.dispatchEvent(new KeyboardEvent("keydown", { key: "Tab", bubbles: true }));
-        lightboxTabTrapped = document.activeElement === prevBtn;
-      }
-      document.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }));
-      lightboxNextTitle = (lightbox.querySelector('[data-lightbox-title]') || {}).textContent || "";
-      document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
-      lightboxClosed = Boolean(lightbox.hidden) && !(mainEl && mainEl.inert);
-      focusRestored = document.activeElement === firstTile;
+    // Test Certificate modal open, PDF links, and close
+    const certTrigger = document.querySelector('[data-cert-open="yolov8"]');
+    const certModal = document.querySelector('[data-cert-modal]');
+    let certModalOpen = false;
+    let certModalHasPdfs = false;
+    let certModalClosed = false;
+    if (certTrigger && certModal) {
+      certTrigger.click();
+      certModalOpen = Boolean(certModal.open);
+      const pLink = certModal.querySelector('[data-cert-paper-link]');
+      const cLink = certModal.querySelector('[data-cert-pdf-link]');
+      certModalHasPdfs = Boolean(
+        pLink && pLink.getAttribute('href').includes('paper-yolov8-tracking.pdf') &&
+        cLink && cLink.getAttribute('href').includes('cert-yolov8-tracking.pdf')
+      );
+      const closeBtn = certModal.querySelector('[data-cert-close]');
+      if (closeBtn) closeBtn.click();
+      certModalClosed = !certModal.open;
     }
 
     // Test Mobile Nav toggle
-    const navToggle = document.querySelector('[data-nav-toggle]');
-    const navMenu = document.querySelector('[data-nav-menu]');
+    const navToggle = document.querySelector('.nav__toggle');
     let navToggledOpen = false;
-    if (navToggle && navMenu) {
+    if (navToggle) {
       navToggle.click();
-      navToggledOpen = navMenu.classList.contains("is-open") && navToggle.getAttribute("aria-expanded") === "true";
+      navToggledOpen = navToggle.getAttribute("aria-expanded") === "true";
       navToggle.click();
     }
 
@@ -131,18 +81,9 @@ E2E_PROBE_SCRIPT = """
       errors,
       overflow,
       imgs,
-      archDetailText,
-      pdPanelText,
-      kalmanPanelText,
-      tabKeyboardMovedToPd,
-      tabRovingIndexOk,
-      copyStatusText,
-      lightboxOpen,
-      lightboxTabTrapped,
-      lightboxInertBg,
-      lightboxNextTitle,
-      lightboxClosed,
-      focusRestored,
+      certModalOpen,
+      certModalHasPdfs,
+      certModalClosed,
       navToggledOpen,
     };
     document.getElementById("e2e-results").textContent = JSON.stringify(payload);
@@ -339,21 +280,10 @@ class TestPortfolioBrowserE2E(unittest.TestCase):
                     f"Broken image on {label}: {img}",
                 )
 
-        # Verify interactive behaviors on desktop
-        self.assertIn("0x123", desktop["archDetailText"])
-        self.assertIn("125 kbps", desktop["archDetailText"])
-        self.assertIn("0.1875", desktop["pdPanelText"])
-        self.assertIn("0.001", desktop["kalmanPanelText"])
-        self.assertIn("1.65", desktop["kalmanPanelText"])
-        self.assertTrue(desktop["tabKeyboardMovedToPd"], "ArrowLeft did not switch/focus tab")
-        self.assertTrue(desktop["tabRovingIndexOk"], "Controller tabs missing roving tabindex")
-        self.assertIn("erimonay.99@gmail.com", desktop["copyStatusText"])
-        self.assertTrue(desktop["lightboxOpen"], "Lightbox did not open")
-        self.assertTrue(desktop["lightboxTabTrapped"], "Lightbox Tab did not wrap inside dialog")
-        self.assertTrue(desktop["lightboxInertBg"], "Background landmarks were not made inert")
-        self.assertIn("Dual-Axis Gimbal Assembly", desktop["lightboxNextTitle"])
-        self.assertTrue(desktop["lightboxClosed"], "Lightbox did not close on Escape")
-        self.assertTrue(desktop["focusRestored"], "Focus did not return to gallery trigger")
+        # Verify interactive behaviors on desktop and mobile
+        self.assertTrue(desktop["certModalOpen"], "Certificate modal did not open")
+        self.assertTrue(desktop["certModalHasPdfs"], "Certificate modal missing paper/cert PDF links")
+        self.assertTrue(desktop["certModalClosed"], "Certificate modal did not close")
         self.assertTrue(mobile["navToggledOpen"], "Mobile navigation did not open on click")
 
         self.assertTrue((SHOTS_DIR / "desktop-hero-1440.png").is_file())

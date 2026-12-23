@@ -6,6 +6,7 @@ import unittest
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 IMG_DIR = REPO_ROOT / "assets" / "img"
+DOCS_DIR = REPO_ROOT / "assets" / "docs"
 
 MAX_IMAGE_BYTES = 256_000
 MAX_DIMENSION = 1400
@@ -21,6 +22,15 @@ LANDSCAPE_IMAGES = (
     "lab-turret-frame.jpg",
     "lab-bench-wiring.jpg",
     "og-card.jpg",
+    "cert-yolov8-tracking.jpg",
+    "cert-laser-air-defense.jpg",
+)
+
+PUBLICATION_PDFS = (
+    "paper-yolov8-tracking.pdf",
+    "paper-laser-air-defense.pdf",
+    "cert-yolov8-tracking.pdf",
+    "cert-laser-air-defense.pdf",
 )
 
 
@@ -106,6 +116,14 @@ class TestPortfolioAssets(unittest.TestCase):
 
         og_w, og_h = parse_jpeg_dimensions((IMG_DIR / "og-card.jpg").read_bytes())
         self.assertEqual((og_w, og_h), (1200, 630))
+
+    def test_publication_pdfs_exist_and_are_valid_pdf(self) -> None:
+        for name in PUBLICATION_PDFS:
+            path = DOCS_DIR / name
+            self.assertTrue(path.is_file(), f"Missing publication PDF: {path}")
+            data = path.read_bytes()
+            self.assertGreater(len(data), 10_000, f"PDF suspiciously small: {name}")
+            self.assertTrue(data.startswith(b"%PDF-"), f"Invalid PDF header in {name}")
 
 
 if __name__ == "__main__":

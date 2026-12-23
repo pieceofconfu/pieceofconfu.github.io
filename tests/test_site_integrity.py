@@ -13,7 +13,6 @@ STYLES_PATH = REPO_ROOT / "styles.css"
 ALLOWED_EXTERNAL_PREFIXES = (
     "https://github.com/pieceofconfu",
     "https://www.linkedin.com/in/erim-onay-74007b28a",
-    "https://www.researchgate.net/",
     "https://fonts.googleapis.com",
     "https://fonts.gstatic.com",
     "https://pieceofconfu.github.io",
@@ -35,6 +34,7 @@ FORBIDDEN_STRINGS = (
     "Lorem ipsum",
     "example.com",
     "Coming soon",
+    "researchgate.net/search/publication",
 )
 
 
@@ -67,7 +67,10 @@ class SiteHTMLInspector(HTMLParser):
             if attr_map.get("src"):
                 self.local_refs.append(attr_map["src"])
         if tag == "a" and attr_map.get("href"):
-            self.links.append(attr_map["href"])
+            href = attr_map["href"]
+            self.links.append(href)
+            if not href.startswith(("#", "mailto:", "http://", "https://")):
+                self.local_refs.append(href)
         if tag == "link" and attr_map.get("href"):
             href = attr_map["href"]
             if not href.startswith(("http://", "https://")):

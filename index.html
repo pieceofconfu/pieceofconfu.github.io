@@ -60,6 +60,22 @@
 .loop-col__spec { font: 500 var(--t-small)/1.4 var(--font-text); color: var(--ink); }
 .socials a { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: var(--r-sm); }
 .socials a img { width: 20px; height: 20px; display: block; }
+.research-links { display: inline-flex; flex-direction: column; align-items: flex-end; gap: 4px; flex-shrink: 0; }
+.research-cert-trigger { appearance: none; background: none; border: 0; padding: 0; font: inherit; color: var(--muted); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.research-cert-trigger:hover { color: var(--ink); }
+.cert-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); margin-top: var(--s-3); }
+.cert-card { appearance: none; display: flex; flex-direction: column; padding: 0; border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; background: var(--surface); cursor: pointer; text-align: left; color: var(--ink); transition: transform 180ms ease, border-color 180ms ease; }
+.cert-card:hover { border-color: var(--ink); transform: translateY(-2px); }
+.cert-card img { width: 100%; aspect-ratio: 1200 / 849; object-fit: cover; display: block; }
+.cert-card__meta { padding: var(--s-2) var(--s-3); font: 500 var(--t-small)/1.3 var(--font-text); color: var(--ink); border-top: 1px solid var(--line); }
+.cert-card__meta span { display: block; font-weight: 400; color: var(--muted); font-size: 0.8em; margin-top: 2px; }
+.cert-modal { width: min(900px, calc(100vw - 32px)); max-height: 92vh; padding: var(--s-4); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--p-bg); color: var(--ink); }
+.cert-modal::backdrop { background: rgba(24, 10, 12, 0.72); backdrop-filter: blur(4px); }
+.cert-modal__head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); margin-bottom: var(--s-3); flex-wrap: wrap; }
+.cert-modal__title { margin: 0; font: 500 var(--t-card)/1.25 var(--font-display); }
+.cert-modal__actions { display: flex; align-items: center; gap: var(--s-2); flex-wrap: wrap; }
+.cert-modal__img { width: 100%; max-height: 68vh; object-fit: contain; border-radius: var(--r-sm); border: 1px solid var(--line); display: block; background: #fff; }
+.cert-modal__caption { margin: var(--s-2) 0 0; font: 400 var(--t-small)/1.4 var(--font-text); color: var(--muted); }
 @media (min-width: 1024px) and (max-width: 1279px) {
   #architecture .panel { --p-h: 176px; }
   .split-photo { height: min(460px, var(--ly-fit)); }
@@ -79,6 +95,7 @@
   #field:not(.is-live) .mo-pc__visual > img { aspect-ratio: 4 / 3; max-height: 32svh; }
   #research .rows li { padding-block: var(--s-5); }
   #research .split-photo { height: auto; aspect-ratio: 3 / 4; margin-top: var(--s-7); }
+  .cert-strip { grid-template-columns: minmax(0, 1fr); }
 }
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
@@ -277,17 +294,23 @@
     <div class="wrap grid grid--top">
       <div class="span-5">
         <div class="section-head">
-          <h2 id="research-h">2026 engineering research</h2>
-          <p>Co-authored IKSAD proceedings from Kütahya Dumlupınar University and senior Computer Engineering work.</p>
+          <h2 id="research-h">2025–2026 engineering research</h2>
+          <p>Peer-reviewed EMUNI &amp; IKSAD proceedings (Nov 17, 2025 · Piran, Slovenia · ISBN 979-8-89695-260-2) and senior Computer Engineering work.</p>
         </div>
         <ul class="rows">
           <li>
-            <span class="rows__name">Real-Time Object Detection and Tracking Using YOLOv8 Architecture<small>Erim Onay, S. Başağaç, M. S. Tang, İ. Umakoğlu, H. M. Saraoğlu · IKSAD Proceedings</small></span>
-            <span class="rows__value"><a class="link" href="https://www.researchgate.net/search/publication?q=Real-Time+Object+Detection+and+Tracking+Using+YOLOv8+Architecture+Erim+Onay" target="_blank" rel="noopener noreferrer">Read paper</a></span>
+            <span class="rows__name">Real-Time Object Detection and Tracking Using YOLOv8 Architecture<small>Erim Onay, S. Başağaç, M. S. Tang, İ. Umakoğlu, H. M. Saraoğlu · pp. 264–269 · Published in Turkish</small></span>
+            <span class="rows__value research-links">
+              <a class="link" href="assets/docs/paper-yolov8-tracking.pdf" target="_blank" rel="noopener noreferrer">Paper PDF</a>
+              <button type="button" class="research-cert-trigger" data-cert-open="yolov8">Certificate</button>
+            </span>
           </li>
           <li>
-            <span class="rows__name">Low Altitude Laser Destruction Air Defence System Design<small>Very short-range directed-energy architecture against asymmetric aerial threats · IKSAD</small></span>
-            <span class="rows__value"><a class="link" href="https://www.researchgate.net/search/publication?q=Low+Altitude+Laser+Destruction+Air+Defence+System+Design+Erim+Onay" target="_blank" rel="noopener noreferrer">Read paper</a></span>
+            <span class="rows__name">Low Altitude Laser Destruction Air Defence System Design<small>S. Başağaç, Erim Onay, M. S. Tang, İ. Umakoğlu, H. M. Saraoğlu · pp. 270–275 · Published in Turkish</small></span>
+            <span class="rows__value research-links">
+              <a class="link" href="assets/docs/paper-laser-air-defense.pdf" target="_blank" rel="noopener noreferrer">Paper PDF</a>
+              <button type="button" class="research-cert-trigger" data-cert-open="laser">Certificate</button>
+            </span>
           </li>
           <li>
             <span class="rows__name">B.Sc. Computer Engineering, 4th Year<small>Kütahya Dumlupınar University · Python, C/C++, ROS 1, Flutter, CAN Bus</small></span>
@@ -303,10 +326,33 @@
         <div class="split-photo">
           <img src="assets/img/outreach-podium.jpg" srcset="assets/img/outreach-podium-sm.jpg 560w, assets/img/outreach-podium.jpg 768w" sizes="(max-width: 639px) 342px, 628px" alt="Erim Onay delivering a technical presentation at the Kütahya Provincial Directorate of National Education podium in front of a TEKNOFEST banner" width="768" height="1024" loading="lazy" decoding="async" data-source="client" data-subject="Erim Onay delivering a technical presentation in Kütahya">
         </div>
+        <div class="cert-strip" aria-label="EMUNI and IKSAD oral presentation certificates">
+          <button type="button" class="cert-card" data-cert-open="yolov8">
+            <img src="assets/img/cert-yolov8-tracking.jpg" alt="EMUNI and IKSAD Certificate of Participation for Real-Time Object Detection and Tracking Using YOLOv8 Architecture" width="1200" height="849" loading="lazy" decoding="async">
+            <span class="cert-card__meta">YOLOv8 Tracking<span>EMUNI · IKSAD Certificate</span></span>
+          </button>
+          <button type="button" class="cert-card" data-cert-open="laser">
+            <img src="assets/img/cert-laser-air-defense.jpg" alt="EMUNI and IKSAD Certificate of Participation for Low Altitude Laser Destruction Air Defence System Design" width="1200" height="849" loading="lazy" decoding="async">
+            <span class="cert-card__meta">Laser Air Defence<span>EMUNI · IKSAD Certificate</span></span>
+          </button>
+        </div>
       </div>
     </div>
   </section>
 </main>
+
+<dialog class="cert-modal" data-cert-modal aria-labelledby="cert-modal-title">
+  <div class="cert-modal__head">
+    <h3 class="cert-modal__title" id="cert-modal-title" data-cert-title>Certificate of Participation</h3>
+    <div class="cert-modal__actions">
+      <a class="btn btn--secondary" href="assets/docs/paper-yolov8-tracking.pdf" target="_blank" rel="noopener noreferrer" data-cert-paper-link>Paper PDF</a>
+      <a class="btn btn--primary" href="assets/docs/cert-yolov8-tracking.pdf" target="_blank" rel="noopener noreferrer" data-cert-pdf-link>Certificate PDF</a>
+      <button type="button" class="btn btn--secondary" data-cert-close>Close</button>
+    </div>
+  </div>
+  <img class="cert-modal__img" src="assets/img/cert-yolov8-tracking.jpg" alt="EMUNI and IKSAD Certificate of Participation" data-cert-img>
+  <p class="cert-modal__caption" data-cert-caption>International Euro-Mediterranean Congress on Higher Education, Scientific Research and Innovation · Nov 17, 2025 · Piran, Slovenia · ISBN 979-8-89695-260-2</p>
+</dialog>
 
 <footer class="footer closing" id="contact" aria-labelledby="close-h">
   <div class="wrap">
@@ -372,5 +418,54 @@
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
 <script type="module" src="assets/diagrams/mount.js"></script>
+<script>
+(() => {
+  const CERTS = {
+    yolov8: {
+      title: "Real-Time Object Detection and Tracking Using YOLOv8 Architecture",
+      img: "assets/img/cert-yolov8-tracking.jpg",
+      alt: "EMUNI and IKSAD Certificate of Participation for Real-Time Object Detection and Tracking Using YOLOv8 Architecture",
+      certPdf: "assets/docs/cert-yolov8-tracking.pdf",
+      paperPdf: "assets/docs/paper-yolov8-tracking.pdf",
+      caption: "Oral presentation · Nov 17, 2025 · EMUNI University, Piran, Slovenia · Proceedings pp. 264–269 · ISBN 979-8-89695-260-2",
+    },
+    laser: {
+      title: "Low Altitude Laser Destruction Air Defence System Design",
+      img: "assets/img/cert-laser-air-defense.jpg",
+      alt: "EMUNI and IKSAD Certificate of Participation for Low Altitude Laser Destruction Air Defence System Design",
+      certPdf: "assets/docs/cert-laser-air-defense.pdf",
+      paperPdf: "assets/docs/paper-laser-air-defense.pdf",
+      caption: "Oral presentation · Nov 17, 2025 · EMUNI University, Piran, Slovenia · Proceedings pp. 270–275 · ISBN 979-8-89695-260-2",
+    },
+  };
+  const modal = document.querySelector("[data-cert-modal]");
+  if (!modal) return;
+  const titleEl = modal.querySelector("[data-cert-title]");
+  const imgEl = modal.querySelector("[data-cert-img]");
+  const certLink = modal.querySelector("[data-cert-pdf-link]");
+  const paperLink = modal.querySelector("[data-cert-paper-link]");
+  const captionEl = modal.querySelector("[data-cert-caption]");
+  const closeBtn = modal.querySelector("[data-cert-close]");
+
+  document.querySelectorAll("[data-cert-open]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const item = CERTS[btn.getAttribute("data-cert-open")];
+      if (!item) return;
+      titleEl.textContent = item.title;
+      imgEl.src = item.img;
+      imgEl.alt = item.alt;
+      certLink.href = item.certPdf;
+      paperLink.href = item.paperPdf;
+      captionEl.textContent = item.caption;
+      modal.showModal();
+    });
+  });
+
+  if (closeBtn) closeBtn.addEventListener("click", () => modal.close());
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) modal.close();
+  });
+})();
+</script>
 </body>
 </html>

@@ -206,24 +206,38 @@
       Object.freeze({
         id: "pub-yolov8",
         title: "Real-Time Object Detection and Tracking Using YOLOv8 Architecture",
+        originalTitle: "YOLOv8 ile Gerçek Zamanlı Nesne Tespiti ve Takibi",
         authors: "Erim Onay, Süleyman Başağaç, Merve Seda Tang, İnci Umakoğlu, Hamdi Melih Saraoğlu",
         venue:
-          "International Euro-Mediterranean Congress on Higher Education, Scientific Research and Innovation (IKSAD Institute Proceedings)",
+          "International Euro-Mediterranean Congress on Higher Education, Scientific Research and Innovation (IKSAD Institute & EMUNI)",
+        date: "November 17, 2025",
+        location: "EMUNI University, Piran, Slovenia",
+        isbn: "979-8-89695-260-2",
+        pages: "pp. 264–269",
         affiliation: "Kütahya Dumlupınar University",
         summary:
           "Investigates low-latency real-time object detection and continuous target tracking pipelines built on YOLOv8 for autonomous robotics and defense vision applications.",
-        url: "https://www.researchgate.net/search/publication?q=Real-Time+Object+Detection+and+Tracking+Using+YOLOv8+Architecture+Erim+Onay",
+        paperPdf: "assets/docs/paper-yolov8-tracking.pdf",
+        certPdf: "assets/docs/cert-yolov8-tracking.pdf",
+        certImg: "assets/img/cert-yolov8-tracking.jpg",
       }),
       Object.freeze({
         id: "pub-laser-air-defense",
         title: "Low Altitude Laser Destruction Air Defence System Design",
-        authors: "Erim Onay, Süleyman Başağaç, Merve Seda Tang, İnci Umakoğlu, Hamdi Melih Saraoğlu",
+        originalTitle: "Alçak İrtifa Lazer İmhalı Hava Savunma Sistemi Tasarımı",
+        authors: "Süleyman Başağaç, Erim Onay, Merve Seda Tang, İnci Umakoğlu, Hamdi Melih Saraoğlu",
         venue:
-          "International Euro-Mediterranean Congress on Higher Education, Scientific Research and Innovation (IKSAD Institute Proceedings)",
+          "International Euro-Mediterranean Congress on Higher Education, Scientific Research and Innovation (IKSAD Institute & EMUNI)",
+        date: "November 17, 2025",
+        location: "EMUNI University, Piran, Slovenia",
+        isbn: "979-8-89695-260-2",
+        pages: "pp. 270–275",
         affiliation: "Kütahya Dumlupınar University",
         summary:
           "Presents the system architecture, target tracking methodology, and engineering design of a very short-range low-altitude directed-energy laser air-defense platform against asymmetric aerial threats.",
-        url: "https://www.researchgate.net/search/publication?q=Low+Altitude+Laser+Destruction+Air+Defence+System+Design+Erim+Onay",
+        paperPdf: "assets/docs/paper-laser-air-defense.pdf",
+        certPdf: "assets/docs/cert-laser-air-defense.pdf",
+        certImg: "assets/img/cert-laser-air-defense.jpg",
       }),
     ]),
 
