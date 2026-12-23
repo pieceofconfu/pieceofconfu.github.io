@@ -158,8 +158,10 @@ class TestPortfolioDataAndLogic(unittest.TestCase):
         data = self.result["data"]
         expected_repos = [
             "https://github.com/pieceofconfu/dart26",
+            "https://github.com/pieceofconfu/firsatradari",
+            "https://github.com/pieceofconfu/ModuraAR",
+            "https://github.com/pieceofconfu/agent-office",
             "https://github.com/pieceofconfu/new_simu_rosnoetic",
-            "https://github.com/pieceofconfu/Guess-Footballer",
             "https://github.com/pieceofconfu/koc_med_universty_windy_archery_challenge",
         ]
         self.assertEqual(data["projectUrls"], expected_repos)

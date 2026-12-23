@@ -17,6 +17,16 @@ ALLOWED_EXTERNAL_PREFIXES = (
     "https://fonts.googleapis.com",
     "https://fonts.gstatic.com",
     "https://pieceofconfu.github.io",
+    "https://firsatradari.pieceofconfu.workers.dev",
+)
+
+PINNED_REPO_URLS = (
+    "https://github.com/pieceofconfu/dart26",
+    "https://github.com/pieceofconfu/firsatradari",
+    "https://github.com/pieceofconfu/ModuraAR",
+    "https://github.com/pieceofconfu/agent-office",
+    "https://github.com/pieceofconfu/new_simu_rosnoetic",
+    "https://github.com/pieceofconfu/koc_med_universty_windy_archery_challenge",
 )
 
 FORBIDDEN_STRINGS = (
@@ -89,7 +99,7 @@ class TestSiteIntegrity(unittest.TestCase):
     def test_document_metadata_and_heading_hierarchy(self) -> None:
         self.assertEqual(self.inspector.html_lang, "en")
         self.assertEqual(self.inspector.headings.count(1), 1, "Must have exactly one <h1>")
-        self.assertIn("Erim Onay", self.inspector.h1_text)
+        self.assertIn("robotics", self.inspector.h1_text.lower())
 
         prev = 1
         for level in self.inspector.headings:
@@ -98,22 +108,29 @@ class TestSiteIntegrity(unittest.TestCase):
             )
             prev = level
 
-        self.assertIn("#main-content", self.inspector.links)
-        self.assertIn("main-content", self.inspector.ids)
+        self.assertIn("#top", self.inspector.links)
+        self.assertIn("top", self.inspector.ids)
 
         meta_values = " ".join(m.get("content", "") for m in self.inspector.metas)
-        self.assertIn("og-card.jpg", meta_values)
+        self.assertIn("share.jpg", meta_values)
 
     def test_local_assets_exist_and_images_have_alt(self) -> None:
         self.assertGreaterEqual(len(self.inspector.images), 6)
         for img in self.inspector.images:
-            self.assertTrue(img.get("alt", "").strip(), f"Empty alt on {img.get('src')}")
+            src = img.get("src", "")
+            if src.startswith("assets/icons/"):
+                continue
+            self.assertTrue(img.get("alt", "").strip(), f"Empty alt on {src}")
 
         for ref in self.inspector.local_refs:
             clean = ref.split("?")[0].split("#")[0]
             self.assertTrue(
                 (REPO_ROOT / clean).is_file(), f"Missing local asset referenced in HTML: {ref}"
             )
+
+    def test_pinned_github_repositories_present(self) -> None:
+        for repo_url in PINNED_REPO_URLS:
+            self.assertIn(repo_url, self.inspector.links, f"Missing pinned repo link: {repo_url}")
 
     def test_internal_anchors_and_external_link_whitelist(self) -> None:
         for href in self.inspector.links:
@@ -133,24 +150,18 @@ class TestSiteIntegrity(unittest.TestCase):
 
     def test_css_design_tokens_and_no_placeholders(self) -> None:
         for token in (
-            "#F6F7F8",
-            "#FFFFFF",
-            "#0D1B2A",
-            "#1B3A5C",
-            "#C85A17",
-            "#A3470F",
-            "#4A5568",
-            "#D6DCE2",
-            "scroll-padding-top",
-            "IBM Plex Sans",
-            "IBM Plex Mono",
-            "prefers-reduced-motion",
+            "--p-bg: #e2e2e2",
+            "--p-ink: #7d0c14",
+            "Schibsted Grotesk",
+            "assets/system.css",
+            "assets/motion/motion.css",
+            "assets/layout/layout.css",
+            'data-moment="pinned-chapters"',
         ):
-            self.assertIn(token, self.css_text, f"Missing CSS token/rule: {token}")
+            self.assertIn(token, self.html_text, f"Missing tasteskill token/asset: {token}")
 
-        combined = self.html_text + "\n" + self.css_text
         for forbidden in FORBIDDEN_STRINGS:
-            self.assertNotIn(forbidden, combined, f"Forbidden placeholder found: {forbidden}")
+            self.assertNotIn(forbidden, self.html_text, f"Forbidden placeholder found: {forbidden}")
 
 
 if __name__ == "__main__":

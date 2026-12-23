@@ -150,6 +150,37 @@
         featured: true,
       }),
       Object.freeze({
+        id: "firsatradari",
+        name: "firsatradari",
+        category: "Web Platform · Automated Opportunity Radar",
+        summary:
+          "Zero-cost Turkish web platform scanning 300+ funded Erasmus+, ESC volunteering, internship, summer school, and scholarship opportunities twice daily on Cloudflare Workers.",
+        stack: Object.freeze(["Python", "Cloudflare Workers", "RSS/JSON Scrapers", "HTML/CSS/JS"]),
+        url: "https://github.com/pieceofconfu/firsatradari",
+        homepageUrl: "https://firsatradari.pieceofconfu.workers.dev",
+        featured: true,
+      }),
+      Object.freeze({
+        id: "moduraar",
+        name: "ModuraAR",
+        category: "Mobile 3D · Flutter Assembly Guide",
+        summary:
+          "Cross-platform Flutter mobile assembly guide with per-part QR lookup, offline Three.js 3D ghost-assembly silhouette, exploded view interpolation, and deterministic target alignment.",
+        stack: Object.freeze(["Flutter", "Dart", "Three.js", "GLTF", "QR Lookup"]),
+        url: "https://github.com/pieceofconfu/ModuraAR",
+        featured: true,
+      }),
+      Object.freeze({
+        id: "agent-office",
+        name: "agent-office",
+        category: "AI Tooling · Multi-Agent Control Dashboard",
+        summary:
+          "Local Python multi-agent control dashboard and 2.5D isometric virtual office visualizer for orchestrating autonomous research, planning, coding, testing, and editing agents.",
+        stack: Object.freeze(["Python", "asyncio", "ThreadingHTTPServer", "HTML/CSS/JS"]),
+        url: "https://github.com/pieceofconfu/agent-office",
+        featured: true,
+      }),
+      Object.freeze({
         id: "new_simu_rosnoetic",
         name: "new_simu_rosnoetic",
         category: "Robotics Simulation · ROS Noetic & Gazebo",
@@ -158,16 +189,6 @@
         stack: Object.freeze(["ROS Noetic", "Gazebo", "URDF", "Python", "OpenCV", "ros_control"]),
         url: "https://github.com/pieceofconfu/new_simu_rosnoetic",
         featured: true,
-      }),
-      Object.freeze({
-        id: "guess-footballer",
-        name: "Guess-Footballer",
-        category: "Web Frontend · Interactive Game",
-        summary:
-          "Browser-based Turkish football trivia game (Ortak Yıldız) challenging players to identify footballers shared between two randomly paired Süper Lig clubs within 60 seconds, with live autocomplete, audio cues, and responsive layout.",
-        stack: Object.freeze(["HTML5", "CSS3", "JSON", "Responsive UI"]),
-        url: "https://github.com/pieceofconfu/Guess-Footballer",
-        featured: false,
       }),
       Object.freeze({
         id: "windy-archery",

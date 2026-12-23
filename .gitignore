@@ -2,5 +2,7 @@ __pycache__/
 *.pyc
 .pytest_cache/
 tests/shots/
+shots/
+.taste-skill/
 .DS_Store
 Thumbs.db
